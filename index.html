@@ -88,6 +88,40 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .btn-wa svg { width: 20px; height: 20px; }
 .btn-wa.alt { background: transparent; color: var(--silver); border: 1px solid var(--line2); font-weight: 500; font-size: 14px; }
 footer { text-align: center; color: var(--dim); font-size: 12px; margin-top: 40px; letter-spacing: .06em; }
+
+/* quantidade + carrinho */
+.qty-row { margin-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.qty-row .lab { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line2); border-radius: 12px; overflow: hidden; }
+.stepper button { width: 44px; height: 44px; font-size: 20px; color: var(--silver); }
+.stepper button:disabled { color: var(--dim); }
+.stepper b { min-width: 34px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stepper.sm button { width: 34px; height: 34px; font-size: 17px; }
+.stepper.sm b { min-width: 26px; font-size: 14px; }
+.total-line { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; color: var(--muted); font-size: 13px; }
+.total-line b { color: var(--silver); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.acts .btn-wa { max-width: none; height: 52px; padding: 0 12px; font-size: 15px; }
+.btn-cart { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 12px; background: var(--sheen); color: #06201f; font-weight: 600; font-size: 15px; }
+.btn-cart svg { width: 19px; height: 19px; }
+.cartbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40; width: calc(100% - 32px); max-width: 520px;
+  display: flex; align-items: center; gap: 12px; padding: 0 8px 0 16px; height: 58px; border-radius: 16px; background: #0b3a3b; border: 1px solid var(--line2);
+  box-shadow: 0 12px 34px rgba(0,0,0,.5); animation: up .25s ease-out; }
+.cartbar .cnt { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--sheen); color: #06201f; font-weight: 700; font-size: 13px; flex: none; }
+.cartbar .t { flex: 1; min-width: 0; line-height: 1.25; }
+.cartbar .t small { display: block; font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+.cartbar .t b { font-variant-numeric: tabular-nums; }
+.cartbar .go { height: 42px; padding: 0 16px; border-radius: 11px; background: var(--wa); color: #062b14; font-weight: 600; font-size: 14px; }
+body.has-cart .wrap { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+.citem { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.citem img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: #eef1f1; }
+.citem .nm { font-size: 16px; }
+.citem .sub { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.citem .rm { font-size: 12px; color: var(--muted); text-decoration: underline; margin-top: 4px; }
+.citem .r { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.citem .r b { font-variant-numeric: tabular-nums; font-size: 14px; }
+.toast { position: fixed; left: 50%; top: calc(16px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 80; background: var(--silver); color: #06201f; padding: 10px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.4); animation: fade .2s; white-space: nowrap; }
+.link-btn { display: block; margin: 14px auto 0; color: var(--muted); font-size: 14px; text-decoration: underline; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes up { from { transform: translateY(40px); opacity: 0; } }
 </style>
@@ -144,13 +178,68 @@ function abrir(id) {
       ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ''}
       ${notas.length ? `<div class="notes">${notas.map(n => `<div class="note"><span>${n[0]}</span><b>${esc(n[1])}</b></div>`).join('')}</div>` : ''}
       ${occ.length ? `<div class="occ-t">Quando usar</div><div class="occ">${occ.map(o => `<i>${esc(o)}</i>`).join('')}</div>` : ''}
-      <div class="buy">
-        ${p.esgotado ? `<div class="price" style="color:var(--muted)">Esgotado</div><a class="btn-wa alt" href="${waUrl(p, true)}" target="_blank" rel="noopener">${WA} Avise-me quando chegar</a>`
-          : `<div class="price">${BRL(p.preco)}</div><a class="btn-wa" href="${waUrl(p)}" target="_blank" rel="noopener">${WA} Comprar</a>`}
-      </div>
+      ${p.esgotado ? `<div class="buy"><div class="price" style="color:var(--muted)">Esgotado</div><a class="btn-wa alt" href="${waUrl(p, true)}" target="_blank" rel="noopener">${WA} Avise-me quando chegar</a></div>`
+        : `<div class="qty-row"><span class="lab">Quantidade</span><div class="stepper"><button data-q="-1" aria-label="Menos">−</button><b id="qn">1</b><button data-q="1" aria-label="Mais">+</button></div></div>
+      <div class="total-line"><span>${BRL(p.preco)} cada</span><b id="qt">${BRL(p.preco)}</b></div>
+      <div class="acts">
+        <button class="btn-cart" data-add="${esc(p.id)}">${CART} Adicionar</button>
+        <a class="btn-wa" id="buy-now" href="${waUrl(p)}" target="_blank" rel="noopener">${WA} Comprar agora</a>
+      </div>`}
     </div></div></div>`;
+  QTD = 1; ATUAL = p;
+  if (!p.esgotado) atualizarQtd();
+  abrirModal();
+}
+function abrirModal() {
   document.body.style.overflow = 'hidden';
-  history.pushState({ m: 1 }, '');
+  if (!history.state?.m) history.pushState({ m: 1 }, '');
+}
+
+/* ---------- carrinho (fica salvo só neste celular) ---------- */
+const CART = '<svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
+let QTD = 1, ATUAL = null, CARRINHO = [];
+try { CARRINHO = JSON.parse(localStorage.getItem('capua_carrinho') || '[]'); } catch { CARRINHO = []; }
+const salvarCarrinho = () => { try { localStorage.setItem('capua_carrinho', JSON.stringify(CARRINHO)); } catch { } };
+const itens = () => CARRINHO.map(i => ({ ...i, p: CAT.perfumes.find(p => p.id === i.id) })).filter(i => i.p && !i.p.esgotado);
+const nomeP = p => `${p.nome} – ${p.marca}${p.ml ? ` (${p.ml} ml)` : ''}`;
+function toast(t) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 1800); }
+function waLista(lista) {
+  const total = lista.reduce((s, i) => s + i.qtd * i.p.preco, 0);
+  const txt = `Olá! Vi o catálogo da Capua Parfum e quero:\n\n${lista.map(i => `• ${i.qtd}x ${nomeP(i.p)} — ${BRL(i.qtd * i.p.preco)}`).join('\n')}\n\nTotal: ${BRL(total)}`;
+  return `https://wa.me/${CAT.whatsapp}?text=${encodeURIComponent(txt)}`;
+}
+function atualizarQtd() {
+  $('#qn').textContent = QTD; $('#qt').textContent = BRL(QTD * ATUAL.preco);
+  $('#buy-now').href = QTD > 1 ? waLista([{ qtd: QTD, p: ATUAL }]) : waUrl(ATUAL);
+  document.querySelector('[data-q="-1"]').disabled = QTD <= 1;
+}
+function renderBarra() {
+  const l = itens(); CARRINHO = l.map(i => ({ id: i.id, qtd: i.qtd })); salvarCarrinho();
+  let bar = $('#cartbar');
+  const n = l.reduce((s, i) => s + i.qtd, 0);
+  document.body.classList.toggle('has-cart', n > 0);
+  if (!n) { bar?.remove(); return; }
+  if (!bar) { bar = document.createElement('div'); bar.id = 'cartbar'; bar.className = 'cartbar'; bar.setAttribute('data-cart', ''); document.body.appendChild(bar); }
+  bar.innerHTML = `<span class="cnt">${n}</span><div class="t"><small>Seu carrinho</small><b>${BRL(l.reduce((s, i) => s + i.qtd * i.p.preco, 0))}</b></div><button class="go">Ver carrinho</button>`;
+}
+function abrirCarrinho() {
+  const l = itens();
+  if (!l.length) { fechar(); return; }
+  const total = l.reduce((s, i) => s + i.qtd * i.p.preco, 0);
+  $('#modal').innerHTML = `<div class="ov"><div class="sheet" role="dialog" aria-label="Carrinho">
+    <div class="sh-bd" style="position:relative">
+      <button class="close" data-x aria-label="Fechar" style="top:14px;right:14px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="mk">Capua Parfum</div><div class="nm">Seu carrinho</div>
+      <div style="margin-top:12px">${l.map(i => `<div class="citem">
+        <img src="${esc(i.p.foto || 'simbolo.png')}" alt="">
+        <div><div class="nm">${esc(i.p.nome)}</div><div class="sub">${esc(i.p.marca)} · ${BRL(i.p.preco)}</div><button class="rm" data-rm="${esc(i.id)}">Remover</button></div>
+        <div class="r"><div class="stepper sm"><button data-cq="${esc(i.id)}:-1" aria-label="Menos">−</button><b>${i.qtd}</b><button data-cq="${esc(i.id)}:1" aria-label="Mais">+</button></div><b>${BRL(i.qtd * i.p.preco)}</b></div>
+      </div>`).join('')}</div>
+      <div class="total-line"><span>Total</span><b>${BRL(total)}</b></div>
+      <a class="btn-wa" style="max-width:none;width:100%;margin-top:16px;height:54px" href="${waLista(l)}" target="_blank" rel="noopener">${WA} Chamar no WhatsApp</a>
+      <button class="link-btn" data-x>Continuar escolhendo</button>
+    </div></div></div>`;
+  abrirModal();
 }
 function fechar(fromPop) {
   if (!$('#modal').innerHTML) return;
@@ -158,6 +247,17 @@ function fechar(fromPop) {
   if (!fromPop && history.state?.m) history.back();
 }
 document.addEventListener('click', e => {
+  const qb = e.target.closest('[data-q]'); if (qb) { QTD = Math.max(1, Math.min(20, QTD + +qb.dataset.q)); return atualizarQtd(); }
+  const ad = e.target.closest('[data-add]');
+  if (ad) {
+    const it = CARRINHO.find(i => i.id === ad.dataset.add);
+    if (it) it.qtd = Math.min(20, it.qtd + QTD); else CARRINHO.push({ id: ad.dataset.add, qtd: QTD });
+    renderBarra(); fechar(); toast(`${QTD > 1 ? QTD + ' frascos adicionados' : 'Adicionado ao carrinho'} ✓`); return;
+  }
+  const cq = e.target.closest('[data-cq]');
+  if (cq) { const [id, d] = cq.dataset.cq.split(':'); const it = CARRINHO.find(i => i.id === id); if (it) { it.qtd = Math.max(1, Math.min(20, it.qtd + +d)); } renderBarra(); return abrirCarrinho(); }
+  const rm = e.target.closest('[data-rm]'); if (rm) { CARRINHO = CARRINHO.filter(i => i.id !== rm.dataset.rm); renderBarra(); return abrirCarrinho(); }
+  if (e.target.closest('[data-cart]')) return abrirCarrinho();
   const c = e.target.closest('[data-id]'); if (c) return abrir(c.dataset.id);
   const m = e.target.closest('[data-m]'); if (m) { marca = m.dataset.m; return render(); }
   if (e.target.closest('[data-x]') || e.target.classList.contains('ov')) fechar();
@@ -166,7 +266,7 @@ window.addEventListener('popstate', () => fechar(true));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
 $('#q').addEventListener('input', e => { q = e.target.value; render(); });
 
-fetch('catalogo.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => { CAT = d; render(); })
+fetch('catalogo.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => { CAT = d; render(); renderBarra(); })
   .catch(() => { $('#grid').innerHTML = '<div class="empty" style="grid-column:1/-1">Não foi possível carregar o catálogo. Tente novamente em instantes.</div>'; });
 </script>
 </body>
