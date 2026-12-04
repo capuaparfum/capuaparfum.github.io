@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04T18:27",
+ "atualizado": "2026-12-04T18:28",
  "whatsapp": "5565993536448",
  "msg": "Olá! Vi o catálogo da Capua Parfum e quero comprar o {perfume} ({ml} ml) por {preco}.",
  "perfumes": [
@@ -128,6 +128,20 @@
    "coracao": "Neroli, noz-moscada e pimenta-rosa",
    "fundo": "Cardamomo e vetiver",
    "ocasioes": "Dia a dia, Trabalho, Dias quentes"
+  },
+  {
+   "id": "fahad",
+   "nome": "Fahad",
+   "marca": "Lattafa",
+   "ml": 80,
+   "preco": 300,
+   "foto": "fotos/fahad.jpg",
+   "esgotado": false,
+   "desc": "Frutado e especiado, com rastro quente de incenso e madeiras.",
+   "saida": "Tangerina, abacaxi e pimenta-preta",
+   "coracao": "Flor de laranjeira, lavanda e artemísia",
+   "fundo": "Incenso, patchouli, cedro e ambroxan",
+   "ocasioes": "Noite, Encontros, Dias frios"
   },
   {
    "id": "fakhar",
@@ -268,20 +282,6 @@
    "coracao": "Gerânio, lavanda e abacaxi",
    "fundo": "Sândalo, couro e madeira ambarada",
    "ocasioes": "Noite, Encontros, Eventos especiais"
-  },
-  {
-   "id": "fahad",
-   "nome": "Fahad",
-   "marca": "Lattafa",
-   "ml": 80,
-   "preco": 300,
-   "foto": "fotos/fahad.jpg",
-   "esgotado": true,
-   "desc": "Frutado e especiado, com rastro quente de incenso e madeiras.",
-   "saida": "Tangerina, abacaxi e pimenta-preta",
-   "coracao": "Flor de laranjeira, lavanda e artemísia",
-   "fundo": "Incenso, patchouli, cedro e ambroxan",
-   "ocasioes": "Noite, Encontros, Dias frios"
   }
  ]
 }
