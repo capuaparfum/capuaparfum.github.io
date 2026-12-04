@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04T18:28",
+ "atualizado": "2026-12-04T18:39",
  "whatsapp": "5565993536448",
  "msg": "Olá! Vi o catálogo da Capua Parfum e quero comprar o {perfume} ({ml} ml) por {preco}.",
  "perfumes": [
@@ -114,20 +114,6 @@
    "coracao": "Lavanda e cardamomo",
    "fundo": "Âmbar, baunilha e madeiras",
    "ocasioes": "Noite, Dias frios, Encontros"
-  },
-  {
-   "id": "shiyaaka",
-   "nome": "Shiyaaka Snow",
-   "marca": "Khadlaj",
-   "ml": 100,
-   "preco": 320,
-   "foto": "fotos/shiyaaka.jpg",
-   "esgotado": false,
-   "desc": "Cítrico especiado, limpo e luminoso, com fundo seco e refinado.",
-   "saida": "Bergamota e tangerina",
-   "coracao": "Neroli, noz-moscada e pimenta-rosa",
-   "fundo": "Cardamomo e vetiver",
-   "ocasioes": "Dia a dia, Trabalho, Dias quentes"
   },
   {
    "id": "fahad",
@@ -282,6 +268,20 @@
    "coracao": "Gerânio, lavanda e abacaxi",
    "fundo": "Sândalo, couro e madeira ambarada",
    "ocasioes": "Noite, Encontros, Eventos especiais"
+  },
+  {
+   "id": "shiyaaka",
+   "nome": "Shiyaaka Snow",
+   "marca": "Khadlaj",
+   "ml": 100,
+   "preco": 320,
+   "foto": "fotos/shiyaaka.jpg",
+   "esgotado": true,
+   "desc": "Cítrico especiado, limpo e luminoso, com fundo seco e refinado.",
+   "saida": "Bergamota e tangerina",
+   "coracao": "Neroli, noz-moscada e pimenta-rosa",
+   "fundo": "Cardamomo e vetiver",
+   "ocasioes": "Dia a dia, Trabalho, Dias quentes"
   }
  ]
 }
