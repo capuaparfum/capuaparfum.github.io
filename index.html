@@ -89,6 +89,13 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .btn-wa.alt { background: transparent; color: var(--silver); border: 1px solid var(--line2); font-weight: 500; font-size: 14px; }
 footer { text-align: center; color: var(--dim); font-size: 12px; margin-top: 40px; letter-spacing: .06em; }
 
+/* vídeo explicativo */
+.vid-t { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; display: flex; align-items: center; gap: 8px; }
+.vid { position: relative; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line2); }
+.vid video { display: block; width: 100%; max-height: 72vh; aspect-ratio: 9 / 16; object-fit: contain; background: #000; }
+.badge.vbadge { left: auto; right: 8px; display: inline-flex; align-items: center; gap: 5px; }
+.badge.vbadge svg { width: 10px; height: 10px; fill: currentColor; stroke: none; }
+
 /* quantidade + carrinho */
 .qty-row { margin-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .qty-row .lab { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
@@ -146,6 +153,7 @@ body.has-cart .wrap { padding-bottom: calc(100px + env(safe-area-inset-bottom));
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BRL = v => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v || 0);
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
 const WA = '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>';
 let CAT = { perfumes: [], whatsapp: '', msg: '' }, marca = 'Todas', q = '';
 
@@ -161,7 +169,7 @@ function render() {
   const list = CAT.perfumes.filter(p => (marca === 'Todas' || p.marca === marca) && (!t || (p.nome + ' ' + p.marca + ' ' + (p.desc || '')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(t)));
   $('#grid').innerHTML = list.length ? list.map(p => `
     <button class="card ${p.esgotado ? 'out' : ''}" data-id="${esc(p.id)}">
-      <div class="ph"><img src="${esc(p.foto || 'simbolo.png')}" alt="${esc(p.nome)}" loading="lazy">${p.esgotado ? '<span class="badge">Esgotado</span>' : ''}</div>
+      <div class="ph"><img src="${esc(p.foto || 'simbolo.png')}" alt="${esc(p.nome)}" loading="lazy">${p.esgotado ? '<span class="badge">Esgotado</span>' : ''}${p.video ? `<span class="badge vbadge">${PLAY} Vídeo</span>` : ''}</div>
       <div class="bd"><div class="mk">${esc(p.marca)}${p.ml ? ` · ${p.ml} ml` : ''}</div><div class="nm">${esc(p.nome)}</div>
       <div class="pr">${p.esgotado ? 'Esgotado' : BRL(p.preco)}</div></div>
     </button>`).join('') : '<div class="empty" style="grid-column:1/-1">Nenhum perfume encontrado.</div>';
@@ -176,6 +184,7 @@ function abrir(id) {
       <div class="mk">${esc(p.marca)}${p.ml ? ` · ${p.ml} ml` : ''}</div>
       <div class="nm">${esc(p.nome)}</div>
       ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ''}
+      ${p.video ? `<div class="vid-t">${PLAY} Assista: o Michell explica</div><div class="vid"><video src="${esc(p.video)}" ${p.poster ? `poster="${esc(p.poster)}"` : ''} controls playsinline preload="none"></video></div>` : ''}
       ${notas.length ? `<div class="notes">${notas.map(n => `<div class="note"><span>${n[0]}</span><b>${esc(n[1])}</b></div>`).join('')}</div>` : ''}
       ${occ.length ? `<div class="occ-t">Quando usar</div><div class="occ">${occ.map(o => `<i>${esc(o)}</i>`).join('')}</div>` : ''}
       ${p.esgotado ? `<div class="buy"><div class="price" style="color:var(--muted)">Esgotado</div><a class="btn-wa alt" href="${waUrl(p, true)}" target="_blank" rel="noopener">${WA} Avise-me quando chegar</a></div>`
