@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-07T16:25",
+ "atualizado": "2026-12-08T19:53",
  "whatsapp": "5565993536448",
  "msg": "Olá! Vi o catálogo da Capua Parfum e quero comprar o {perfume} ({ml} ml) por {preco}.",
  "perfumes": [
@@ -15,25 +15,7 @@
    "saida": "Limão, pimenta-rosa, hortelã e cassis",
    "coracao": "Maçã, incenso e cedro",
    "fundo": "Patchouli, jasmim, gengibre e sândalo",
-   "ocasioes": "Dia a dia, Academia e lazer, Dias quentes",
-   "video": "",
-   "poster": ""
-  },
-  {
-   "id": "durrat-al-aroos-feminino-wfoc",
-   "nome": "Durrat Al Aroos Feminino",
-   "marca": "Al Wataniah",
-   "ml": 85,
-   "preco": 220,
-   "foto": "fotos/durrat-al-aroos-feminino-1796068649.jpg",
-   "esgotado": false,
-   "desc": "Floral doce e feminino, delicado e envolvente.",
-   "saida": "Frutas vermelhas e pera",
-   "coracao": "Rosa, jasmim e flor de laranjeira",
-   "fundo": "Baunilha, almíscar e âmbar",
-   "ocasioes": "Dia a dia, Encontros, Eventos especiais",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Dia a dia, Academia e lazer, Dias quentes"
   },
   {
    "id": "iconic",
@@ -47,9 +29,7 @@
    "saida": "Toranja, limão, hortelã, pimenta-rosa e coentro",
    "coracao": "Gengibre, noz-moscada, jasmim e melão",
    "fundo": "Sândalo, cedro, incenso, âmbar, patchouli e ládano",
-   "ocasioes": "Dia a dia, Trabalho, Encontros, Noite",
-   "video": "videos/iconic.mp4",
-   "poster": "videos/iconic.jpg"
+   "ocasioes": "Dia a dia, Trabalho, Encontros, Noite"
   },
   {
    "id": "intense",
@@ -63,25 +43,7 @@
    "saida": "Limão, abacaxi, bergamota, cassis e maçã",
    "coracao": "Bétula, jasmim e rosa",
    "fundo": "Almíscar, âmbar-gris, patchouli e baunilha",
-   "ocasioes": "Noite, Festas, Encontros, Eventos especiais",
-   "video": "",
-   "poster": ""
-  },
-  {
-   "id": "club-de-nuit-sillage",
-   "nome": "Club de Nuit Sillage",
-   "marca": "Armaf",
-   "ml": 105,
-   "preco": 300,
-   "foto": "fotos/club-de-nuit-sillage.jpg",
-   "esgotado": false,
-   "desc": "Fresco, limpo e sofisticado, com chá verde e frutas.",
-   "saida": "Bergamota, tangerina e groselha preta",
-   "coracao": "Chá verde e cassis",
-   "fundo": "Almíscar, sândalo e ambreta",
-   "ocasioes": "Trabalho, Dia a dia, Eventos diurnos",
-   "video": "videos/club-de-nuit-sillage.mp4",
-   "poster": "videos/club-de-nuit-sillage.jpg"
+   "ocasioes": "Noite, Festas, Encontros, Eventos especiais"
   },
   {
    "id": "club-de-nuit-woman",
@@ -95,9 +57,7 @@
    "saida": "Laranja, bergamota, toranja e pêssego",
    "coracao": "Rosa, jasmim, gerânio e lichia",
    "fundo": "Patchouli, baunilha, almíscar e vetiver",
-   "ocasioes": "Noite, Encontros, Eventos especiais",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Noite, Encontros, Eventos especiais"
   },
   {
    "id": "island-dreams",
@@ -111,9 +71,7 @@
    "saida": "Abacaxi e frutas tropicais",
    "coracao": "Coco e flores brancas",
    "fundo": "Baunilha e almíscar",
-   "ocasioes": "Dias quentes, Praia e lazer, Dia a dia",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Dias quentes, Praia e lazer, Dia a dia"
   },
   {
    "id": "shiyaaka-shadow-go8x",
@@ -127,9 +85,7 @@
    "saida": "Bergamota e pimenta-preta",
    "coracao": "Lavanda e cardamomo",
    "fundo": "Âmbar, baunilha e madeiras",
-   "ocasioes": "Noite, Dias frios, Encontros",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Noite, Dias frios, Encontros"
   },
   {
    "id": "fahad",
@@ -143,9 +99,7 @@
    "saida": "Tangerina, abacaxi e pimenta-preta",
    "coracao": "Flor de laranjeira, lavanda e artemísia",
    "fundo": "Incenso, patchouli, cedro e ambroxan",
-   "ocasioes": "Noite, Encontros, Dias frios",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Noite, Encontros, Dias frios"
   },
   {
    "id": "fakhar",
@@ -159,9 +113,7 @@
    "saida": "Maçã, bergamota e gengibre",
    "coracao": "Lavanda, sálvia, bagas de zimbro e gerânio",
    "fundo": "Fava tonka, cedro, amberwood e vetiver",
-   "ocasioes": "Trabalho, Dia a dia, Jantares",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Trabalho, Dia a dia, Jantares"
   },
   {
    "id": "azure",
@@ -175,9 +127,7 @@
    "saida": "Bergamota e tangerina",
    "coracao": "Laranja",
    "fundo": "Gengibre e âmbar-gris",
-   "ocasioes": "Dias quentes, Praia e lazer, Dia a dia",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Dias quentes, Praia e lazer, Dia a dia"
   },
   {
    "id": "jorge",
@@ -191,9 +141,7 @@
    "saida": "Notas marinhas e bergamota",
    "coracao": "Gerânio, sálvia e alecrim",
    "fundo": "Patchouli e incenso",
-   "ocasioes": "Dia a dia, Trabalho, Noites amenas",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Dia a dia, Trabalho, Noites amenas"
   },
   {
    "id": "no2",
@@ -207,9 +155,7 @@
    "saida": "Bergamota e lavanda",
    "coracao": "Gengibre e cardamomo",
    "fundo": "Vetiver, incenso, almíscar, sândalo, ládano e guaiaco",
-   "ocasioes": "Trabalho, Dia a dia, Encontros",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Trabalho, Dia a dia, Encontros"
   },
   {
    "id": "oceana",
@@ -223,9 +169,7 @@
    "saida": "Baunilha bourbon",
    "coracao": "Benjoim do Sião",
    "fundo": "Madeira de oud",
-   "ocasioes": "Noite, Dias frios, Eventos especiais",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Noite, Dias frios, Eventos especiais"
   },
   {
    "id": "black",
@@ -239,9 +183,7 @@
    "saida": "Bergamota, toranja e abacaxi",
    "coracao": "Patchouli, cedro e jasmim",
    "fundo": "Musgo de carvalho, madeiras e âmbar",
-   "ocasioes": "Noite, Festas, Encontros",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Noite, Festas, Encontros"
   },
   {
    "id": "kobra",
@@ -255,9 +197,7 @@
    "saida": "Gengibre, bergamota e tangerina",
    "coracao": "Canela, neroli e chá verde",
    "fundo": "Âmbar, almíscar e madeiras",
-   "ocasioes": "Noite, Encontros, Dias frios",
-   "video": "videos/kobra.mp4",
-   "poster": "videos/kobra.jpg"
+   "ocasioes": "Noite, Encontros, Dias frios"
   },
   {
    "id": "malibu",
@@ -271,9 +211,7 @@
    "saida": "Abacaxi, laranja e toranja",
    "coracao": "Âmbar, raiz de íris e lavanda",
    "fundo": "Fava tonka, almíscar, cashmere e patchouli",
-   "ocasioes": "Dias quentes, Lazer, Dia a dia",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Dias quentes, Lazer, Dia a dia"
   },
   {
    "id": "hawas-thunder",
@@ -287,9 +225,7 @@
    "saida": "Bergamota, maçã verde e toranja",
    "coracao": "Lavanda, cardamomo e canela",
    "fundo": "Âmbar, almíscar e madeiras",
-   "ocasioes": "Dia a dia, Noite, Lazer",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Dia a dia, Noite, Lazer"
   },
   {
    "id": "nocturno",
@@ -303,9 +239,35 @@
    "saida": "Casca de limão, bergamota, hortelã e artemísia",
    "coracao": "Gerânio, lavanda e abacaxi",
    "fundo": "Sândalo, couro e madeira ambarada",
-   "ocasioes": "Noite, Encontros, Eventos especiais",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Noite, Encontros, Eventos especiais"
+  },
+  {
+   "id": "durrat-al-aroos-feminino-wfoc",
+   "nome": "Durrat Al Aroos Feminino",
+   "marca": "Al Wataniah",
+   "ml": 85,
+   "preco": 220,
+   "foto": "fotos/durrat-al-aroos-feminino-1796068649.jpg",
+   "esgotado": true,
+   "desc": "Floral doce e feminino, delicado e envolvente.",
+   "saida": "Frutas vermelhas e pera",
+   "coracao": "Rosa, jasmim e flor de laranjeira",
+   "fundo": "Baunilha, almíscar e âmbar",
+   "ocasioes": "Dia a dia, Encontros, Eventos especiais"
+  },
+  {
+   "id": "club-de-nuit-sillage",
+   "nome": "Club de Nuit Sillage",
+   "marca": "Armaf",
+   "ml": 105,
+   "preco": 300,
+   "foto": "fotos/club-de-nuit-sillage.jpg",
+   "esgotado": true,
+   "desc": "Fresco, limpo e sofisticado, com chá verde e frutas.",
+   "saida": "Bergamota, tangerina e groselha preta",
+   "coracao": "Chá verde e cassis",
+   "fundo": "Almíscar, sândalo e ambreta",
+   "ocasioes": "Trabalho, Dia a dia, Eventos diurnos"
   },
   {
    "id": "shiyaaka",
@@ -319,9 +281,7 @@
    "saida": "Bergamota e tangerina",
    "coracao": "Neroli, noz-moscada e pimenta-rosa",
    "fundo": "Cardamomo e vetiver",
-   "ocasioes": "Dia a dia, Trabalho, Dias quentes",
-   "video": "",
-   "poster": ""
+   "ocasioes": "Dia a dia, Trabalho, Dias quentes"
   }
  ]
 }
